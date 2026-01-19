@@ -1,0 +1,921 @@
+{
+	"info": {
+		"_postman_id": "api-collection-bookstore",
+		"name": "BookStore API Collection",
+		"description": "Postman Collection cho tất cả các API endpoints của hệ thống quản lý sách",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "Login Admin",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"admin@example.com\",\n  \"matKhau\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/admin/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["admin", "login"]
+						}
+					}
+				},
+				{
+					"name": "Verify Admin Token",
+					"request": {
+						"method": "GET",
+						"header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+						"url": {
+							"raw": "{{baseUrl}}/admin/verify",
+							"host": ["{{baseUrl}}"],
+							"path": ["admin", "verify"]
+						}
+					}
+				},
+				{
+					"name": "Get Dashboard Stats",
+					"request": {
+						"method": "GET",
+						"header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+						"url": {
+							"raw": "{{baseUrl}}/admin/stats",
+							"host": ["{{baseUrl}}"],
+							"path": ["admin", "stats"]
+						}
+					}
+				},
+				{
+					"name": "Get Public Stats",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/admin/public-stats",
+							"host": ["{{baseUrl}}"],
+							"path": ["admin", "public-stats"]
+						}
+					}
+				},
+				{
+					"name": "Get Current Admin",
+					"request": {
+						"method": "GET",
+						"header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+						"url": {
+							"raw": "{{baseUrl}}/admin/profile",
+							"host": ["{{baseUrl}}"],
+							"path": ["admin", "profile"]
+						}
+					}
+				},
+				{
+					"name": "Logout Admin",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+						"url": {
+							"raw": "{{baseUrl}}/admin/logout",
+							"host": ["{{baseUrl}}"],
+							"path": ["admin", "logout"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Khách Hàng",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"hoTen\": \"Nguyễn Văn A\",\n  \"email\": \"user@example.com\",\n  \"matKhau\": \"password123\",\n  \"sdt\": \"0123456789\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/khachhang/register",
+							"host": ["{{baseUrl}}"],
+							"path": ["khachhang", "register"]
+						}
+					}
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"user@example.com\",\n  \"matKhau\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/khachhang/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["khachhang", "login"]
+						}
+					}
+				},
+				{
+					"name": "Login Facebook",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"accessToken\": \"facebook_access_token\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/khachhang/login/facebook",
+							"host": ["{{baseUrl}}"],
+							"path": ["khachhang", "login", "facebook"]
+						}
+					}
+				},
+				{
+					"name": "Login Google",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idToken\": \"google_id_token\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/khachhang/login/google",
+							"host": ["{{baseUrl}}"],
+							"path": ["khachhang", "login", "google"]
+						}
+					}
+				},
+				{
+					"name": "Get All Khách Hàng",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/khachhang?page=1&limit=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["khachhang"],
+							"query": [{"key": "page", "value": "1"}, {"key": "limit", "value": "10"}]
+						}
+					}
+				},
+				{
+					"name": "Get Profile",
+					"request": {
+						"method": "GET",
+						"header": [{"key": "Authorization", "value": "Bearer {{userToken}}"}],
+						"url": {
+							"raw": "{{baseUrl}}/khachhang/profile",
+							"host": ["{{baseUrl}}"],
+							"path": ["khachhang", "profile"]
+						}
+					}
+				},
+				{
+					"name": "Update Profile",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{"key": "Authorization", "value": "Bearer {{userToken}}"},
+							{"key": "Content-Type", "value": "application/json"}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"hoTen\": \"Nguyễn Văn B\",\n  \"sdt\": \"0987654321\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/khachhang/profile",
+							"host": ["{{baseUrl}}"],
+							"path": ["khachhang", "profile"]
+						}
+					}
+				},
+				{
+					"name": "Change Password",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{"key": "Authorization", "value": "Bearer {{userToken}}"},
+							{"key": "Content-Type", "value": "application/json"}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"matKhauCu\": \"oldPassword\",\n  \"matKhauMoi\": \"newPassword123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/khachhang/change-password",
+							"host": ["{{baseUrl}}"],
+							"path": ["khachhang", "change-password"]
+						}
+					}
+				},
+				{
+					"name": "Forgot Password",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"user@example.com\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/khachhang/forgot-password",
+							"host": ["{{baseUrl}}"],
+							"path": ["khachhang", "forgot-password"]
+						}
+					}
+				},
+				{
+					"name": "Reset Password",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"token\": \"reset_token\",\n  \"matKhau\": \"newPassword123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/khachhang/reset-password",
+							"host": ["{{baseUrl}}"],
+							"path": ["khachhang", "reset-password"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Sách",
+			"item": [
+				{
+					"name": "Get All Sách",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/sach?page=1&limit=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["sach"],
+							"query": [{"key": "page", "value": "1"}, {"key": "limit", "value": "10"}]
+						}
+					}
+				},
+				{
+					"name": "Search Sách",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/sach/search?q=harry",
+							"host": ["{{baseUrl}}"],
+							"path": ["sach", "search"],
+							"query": [{"key": "q", "value": "harry"}]
+						}
+					}
+				},
+				{
+					"name": "Sort Sách",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/sach/sort?sortBy=gia&sortOrder=asc",
+							"host": ["{{baseUrl}}"],
+							"path": ["sach", "sort"],
+							"query": [{"key": "sortBy", "value": "gia"}, {"key": "sortOrder", "value": "asc"}]
+						}
+					}
+				},
+				{
+					"name": "Get Sách by Slug",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/sach/:slug",
+							"host": ["{{baseUrl}}"],
+							"path": ["sach", ":slug"],
+							"variable": [{"key": "slug", "value": "harry-potter-1"}]
+						}
+					}
+				},
+				{
+					"name": "Get Sách Đã Đặt",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/sach/da-dat",
+							"host": ["{{baseUrl}}"],
+							"path": ["sach", "da-dat"]
+						}
+					}
+				},
+				{
+					"name": "Create Sách",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{"key": "tenSach", "value": "Tên Sách", "type": "text"},
+								{"key": "gia", "value": "100000", "type": "text"},
+								{"key": "file", "type": "file", "src": []}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/sach",
+							"host": ["{{baseUrl}}"],
+							"path": ["sach"]
+						}
+					}
+				},
+				{
+					"name": "Update Sách",
+					"request": {
+						"method": "PUT",
+						"header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{"key": "tenSach", "value": "Tên Sách Mới", "type": "text"}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/sach/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["sach", ":id"],
+							"variable": [{"key": "id", "value": "1"}]
+						}
+					}
+				},
+				{
+					"name": "Delete Sách",
+					"request": {
+						"method": "DELETE",
+						"header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+						"url": {
+							"raw": "{{baseUrl}}/sach/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["sach", ":id"],
+							"variable": [{"key": "id", "value": "1"}]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Đơn Hàng",
+			"item": [
+				{
+					"name": "Get All Đơn Hàng",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/donhang?page=1&limit=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["donhang"],
+							"query": [{"key": "page", "value": "1"}, {"key": "limit", "value": "10"}]
+						}
+					}
+				},
+				{
+					"name": "Get Đơn Hàng by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/donhang/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["donhang", ":id"],
+							"variable": [{"key": "id", "value": "1"}]
+						}
+					}
+				},
+				{
+					"name": "Create Đơn Hàng",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"khachHangId\": 1,\n  \"soDiaChiId\": 1,\n  \"phuongThucThanhToanId\": 1,\n  \"phuongThucGiaoHangId\": 1,\n  \"chiTietGioHangIds\": [1, 2]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/donhang",
+							"host": ["{{baseUrl}}"],
+							"path": ["donhang"]
+						}
+					}
+				},
+				{
+					"name": "Cancel Đơn Hàng",
+					"request": {
+						"method": "PATCH",
+						"header": [{"key": "Authorization", "value": "Bearer {{userToken}}"}],
+						"url": {
+							"raw": "{{baseUrl}}/donhang/:id/cancel",
+							"host": ["{{baseUrl}}"],
+							"path": ["donhang", ":id", "cancel"],
+							"variable": [{"key": "id", "value": "1"}]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Giỏ Hàng",
+			"item": [
+				{
+					"name": "Get All Giỏ Hàng",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/giohang",
+							"host": ["{{baseUrl}}"],
+							"path": ["giohang"]
+						}
+					}
+				},
+				{
+					"name": "Get Giỏ Hàng by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/giohang/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["giohang", ":id"],
+							"variable": [{"key": "id", "value": "1"}]
+						}
+					}
+				},
+				{
+					"name": "Create Giỏ Hàng",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"khachHangId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/giohang",
+							"host": ["{{baseUrl}}"],
+							"path": ["giohang"]
+						}
+					}
+				},
+				{
+					"name": "Get Chi Tiết Giỏ Hàng by Giỏ Hàng ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/chitietgiohang/giohang/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["chitietgiohang", "giohang", ":id"],
+							"variable": [{"key": "id", "value": "1"}]
+						}
+					}
+				},
+				{
+					"name": "Create Chi Tiết Giỏ Hàng",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"gioHangId\": 1,\n  \"chiTietSachId\": 1,\n  \"soLuong\": 2\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/chitietgiohang",
+							"host": ["{{baseUrl}}"],
+							"path": ["chitietgiohang"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "VNPay",
+			"item": [
+				{
+					"name": "Create Payment URL",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"amount\": 100000,\n  \"orderId\": \"ORDER123\",\n  \"orderDescription\": \"Thanh toan don hang\",\n  \"returnUrl\": \"http://localhost:3000/payment/return\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/vnpay/create_payment_url",
+							"host": ["{{baseUrl}}"],
+							"path": ["vnpay", "create_payment_url"]
+						}
+					}
+				},
+				{
+					"name": "VNPay Return",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/vnpay/vnpay_return?vnp_Amount=10000000&vnp_BankCode=NCB&vnp_ResponseCode=00",
+							"host": ["{{baseUrl}}"],
+							"path": ["vnpay", "vnpay_return"],
+							"query": [
+								{"key": "vnp_Amount", "value": "10000000"},
+								{"key": "vnp_BankCode", "value": "NCB"},
+								{"key": "vnp_ResponseCode", "value": "00"}
+							]
+						}
+					}
+				},
+				{
+					"name": "VNPay IPN",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/vnpay/vnpay_ipn",
+							"host": ["{{baseUrl}}"],
+							"path": ["vnpay", "vnpay_ipn"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "SePay",
+			"item": [
+				{
+					"name": "Test SePay",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/sepay/test",
+							"host": ["{{baseUrl}}"],
+							"path": ["sepay", "test"]
+						}
+					}
+				},
+				{
+					"name": "Create Payment Form",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"amount\": 100000,\n  \"orderId\": \"ORDER123\",\n  \"orderDescription\": \"Thanh toan don hang\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/sepay/create_payment_form",
+							"host": ["{{baseUrl}}"],
+							"path": ["sepay", "create_payment_form"]
+						}
+					}
+				},
+				{
+					"name": "SePay Return",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/sepay/return",
+							"host": ["{{baseUrl}}"],
+							"path": ["sepay", "return"]
+						}
+					}
+				},
+				{
+					"name": "SePay Webhook",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/sepay/webhook",
+							"host": ["{{baseUrl}}"],
+							"path": ["sepay", "webhook"]
+						}
+					}
+				},
+				{
+					"name": "IPN Webhook",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/ipn",
+							"host": ["{{baseUrl}}"],
+							"path": ["ipn"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Shipping",
+			"item": [
+				{
+					"name": "Get Provinces (GHN)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/shipping/provinces",
+							"host": ["{{baseUrl}}"],
+							"path": ["shipping", "provinces"]
+						}
+					}
+				},
+				{
+					"name": "Get Districts (GHN)",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"province_id\": 201\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/shipping/districts",
+							"host": ["{{baseUrl}}"],
+							"path": ["shipping", "districts"]
+						}
+					}
+				},
+				{
+					"name": "Get Wards (GHN)",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"district_id\": 1442\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/shipping/wards",
+							"host": ["{{baseUrl}}"],
+							"path": ["shipping", "wards"]
+						}
+					}
+				},
+				{
+					"name": "Calculate Shipping Fee (GHN)",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"from_district_id\": 1442,\n  \"to_district_id\": 1442,\n  \"weight\": 1000\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/shipping/fee",
+							"host": ["{{baseUrl}}"],
+							"path": ["shipping", "fee"]
+						}
+					}
+				},
+				{
+					"name": "GHTK Test Connection",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/shipping/ghtk/test",
+							"host": ["{{baseUrl}}"],
+							"path": ["shipping", "ghtk", "test"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Danh Mục & Danh Mục Cha",
+			"item": [
+				{
+					"name": "Get All Danh Mục",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/danhmuc",
+							"host": ["{{baseUrl}}"],
+							"path": ["danhmuc"]
+						}
+					}
+				},
+				{
+					"name": "Search Danh Mục",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/danhmuc/search?q=truyen",
+							"host": ["{{baseUrl}}"],
+							"path": ["danhmuc", "search"],
+							"query": [{"key": "q", "value": "truyen"}]
+						}
+					}
+				},
+				{
+					"name": "Get All Danh Mục Cha",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/danhmuccha",
+							"host": ["{{baseUrl}}"],
+							"path": ["danhmuccha"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Đánh Giá & Yêu Thích",
+			"item": [
+				{
+					"name": "Get Đánh Giá by Sách ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/danhgia/sach/:sach_id",
+							"host": ["{{baseUrl}}"],
+							"path": ["danhgia", "sach", ":sach_id"],
+							"variable": [{"key": "sach_id", "value": "1"}]
+						}
+					}
+				},
+				{
+					"name": "Create Đánh Giá",
+					"request": {
+						"method": "POST",
+						"header": [
+							{"key": "Authorization", "value": "Bearer {{userToken}}"},
+							{"key": "Content-Type", "value": "application/json"}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sachId\": 1,\n  \"khachHangId\": 1,\n  \"diemDanhGia\": 5,\n  \"noiDung\": \"Sách hay lắm!\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/danhgia",
+							"host": ["{{baseUrl}}"],
+							"path": ["danhgia"]
+						}
+					}
+				},
+				{
+					"name": "Add Yêu Thích",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"khachHangId\": 1,\n  \"sachId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/yeuthich",
+							"host": ["{{baseUrl}}"],
+							"path": ["yeuthich"]
+						}
+					}
+				},
+				{
+					"name": "Get Yêu Thích by Khách Hàng ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/yeuthich/khachhang/:khach_hang_id",
+							"host": ["{{baseUrl}}"],
+							"path": ["yeuthich", "khachhang", ":khach_hang_id"],
+							"variable": [{"key": "khach_hang_id", "value": "1"}]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Voucher",
+			"item": [
+				{
+					"name": "Get All Voucher",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/voucher",
+							"host": ["{{baseUrl}}"],
+							"path": ["voucher"]
+						}
+					}
+				},
+				{
+					"name": "Get Active Vouchers",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/voucher/active",
+							"host": ["{{baseUrl}}"],
+							"path": ["voucher", "active"]
+						}
+					}
+				},
+				{
+					"name": "Get Voucher by Code",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/voucher/code/:ma_voucher",
+							"host": ["{{baseUrl}}"],
+							"path": ["voucher", "code", ":ma_voucher"],
+							"variable": [{"key": "ma_voucher", "value": "GIAM10"}]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "OpenAI",
+			"item": [
+				{
+					"name": "Chat",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"message\": \"Tôi muốn tìm sách về khoa học\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openai/chat",
+							"host": ["{{baseUrl}}"],
+							"path": ["openai", "chat"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Số Địa Chỉ",
+			"item": [
+				{
+					"name": "Get All Số Địa Chỉ",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/sodiachi",
+							"host": ["{{baseUrl}}"],
+							"path": ["sodiachi"]
+						}
+					}
+				},
+				{
+					"name": "Get Default Số Địa Chỉ",
+					"request": {
+						"method": "GET",
+						"header": [{"key": "Authorization", "value": "Bearer {{userToken}}"}],
+						"url": {
+							"raw": "{{baseUrl}}/sodiachi/default/me",
+							"host": ["{{baseUrl}}"],
+							"path": ["sodiachi", "default", "me"]
+						}
+					}
+				},
+				{
+					"name": "Create Số Địa Chỉ",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"khachHangId\": 1,\n  \"hoTen\": \"Nguyễn Văn A\",\n  \"sdt\": \"0123456789\",\n  \"diaChi\": \"123 Đường ABC\",\n  \"phuongXa\": \"Phường 1\",\n  \"quanHuyen\": \"Quận 1\",\n  \"tinhThanh\": \"TP.HCM\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/sodiachi",
+							"host": ["{{baseUrl}}"],
+							"path": ["sodiachi"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:5000",
+			"type": "string"
+		},
+		{
+			"key": "adminToken",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "userToken",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
